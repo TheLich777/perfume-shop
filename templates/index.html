@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div id="heroCarousel" class="carousel slide mb-5"
+     data-bs-ride="carousel"
+     data-bs-interval="3000"
+     data-bs-pause="false">
+    <div class="carousel-inner rounded-4 overflow-hidden shadow">
+
+        {% for perfume in hero_perfumes %}
+
+        {% set img = perfume.image_url if perfume.image_url else "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=80" %}
+
+        <div class="carousel-item {% if loop.first %}active{% endif %}">
+            <div class="hero-slide" style="background-image: url('{{ img }}');">
+                <div class="hero-overlay">
+                    <h1 class="display-5 fw-bold">{{ perfume.name }}</h1>
+                    <p class="lead mb-2">แบรนด์ {{ perfume.brand }}</p>
+                    <p class="mb-2">ราคา {{ perfume.price }} บาท</p>
+                    <p class="promo-badge">
+                        {{ perfume.promo_text if perfume.promo_text else "โปรโมชั่นพิเศษวันนี้" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<h2 class="section-title mb-4">สินค้าน้ำหอมทั้งหมด</h2>
+
+<div class="row g-4">
+    {% for perfume in perfumes %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card perfume-card h-100 shadow-sm border-0">
+
+            <img
+                src="{{ perfume.image_url if perfume.image_url else 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80' }}"
+                class="card-img-top perfume-img"
+                alt="{{ perfume.name }}"
+            >
+
+            <div class="card-body d-flex flex-column">
+
+                <h5 class="card-title fw-bold">{{ perfume.name }}</h5>
+                <p class="text-muted mb-1">แบรนด์: {{ perfume.brand }}</p>
+                <p class="fw-semibold text-price mb-1">{{ perfume.price }} บาท</p>
+
+                {% if perfume.promo_text %}
+                    <p class="small text-danger fw-bold mb-1">{{ perfume.promo_text }}</p>
+                {% endif %}
+
+                {% if perfume.stock > 0 %}
+                    <p class="text-success mb-2">คงเหลือ {{ perfume.stock }} ชิ้น</p>
+                {% else %}
+                    <p class="text-danger mb-2">สินค้าหมด</p>
+                {% endif %}
+
+                <p class="card-text small text-muted">{{ perfume.description }}</p>
+
+                {% if current_user.is_authenticated %}
+                    {% if perfume.stock > 0 %}
+                        <a href="{{ url_for('checkout', perfume_id=perfume.id) }}" class="btn btn-dark w-100 mt-auto">
+                            สั่งซื้อสินค้า
+                        </a>
+                    {% else %}
+                        <button class="btn btn-secondary w-100 mt-auto" disabled>Out of Stock</button>
+                    {% endif %}
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-dark w-100 mt-auto">
+                        เข้าสู่ระบบเพื่อสั่งซื้อ
+                    </a>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

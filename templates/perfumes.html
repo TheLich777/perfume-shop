@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h2 class="section-title mb-0">จัดการสินค้า</h2>
+    <a href="{{ url_for('add_perfume') }}" class="btn btn-dark">+ เพิ่มสินค้า</a>
+</div>
+
+<form method="GET" class="mb-4">
+    <input type="text" name="keyword" placeholder="ค้นหาชื่อหรือแบรนด์" class="form-control search-box">
+</form>
+
+<div class="table-responsive">
+    <table class="table align-middle table-hover bg-white shadow-sm rounded-4 overflow-hidden">
+        <thead class="table-dark">
+            <tr>
+                <th>รูป</th>
+                <th>ID</th>
+                <th>ชื่อ</th>
+                <th>แบรนด์</th>
+                <th>ราคา</th>
+                <th>คงเหลือ</th>
+                <th>จัดการ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for perfume in perfumes %}
+            <tr>
+                <td>
+                    <img
+                        src="{{ perfume.image_url if perfume.image_url else 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80' }}"
+                        class="table-img"
+                        alt="{{ perfume.name }}"
+                    >
+                </td>
+                <td>{{ perfume.id }}</td>
+                <td>{{ perfume.name }}</td>
+                <td>{{ perfume.brand }}</td>
+                <td>{{ perfume.price }}</td>
+                <td>{{ perfume.stock }}</td>
+                <td>
+                    <a href="{{ url_for('edit_perfume', id=perfume.id) }}" class="btn btn-warning btn-sm">แก้ไข</a>
+                    <a href="{{ url_for('delete_perfume', id=perfume.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('ต้องการลบสินค้านี้ใช่ไหม?')">ลบ</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

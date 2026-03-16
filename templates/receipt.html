@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="receipt-card">
+    <h2 class="text-center mb-4">ใบเสร็จรับเงิน</h2>
+
+    <div class="mb-3">
+        <strong>เลขที่คำสั่งซื้อ:</strong> #{{ order.id }}<br>
+        <strong>วันที่:</strong> {{ order.created_at.strftime('%d/%m/%Y %H:%M') }}<br>
+        <strong>ลูกค้า:</strong> {{ order.user.username }}
+    </div>
+
+    <hr>
+
+    <div class="mb-3">
+        <strong>สินค้า:</strong> {{ order.perfume.name }}<br>
+        <strong>แบรนด์:</strong> {{ order.perfume.brand }}<br>
+        <strong>จำนวน:</strong> {{ order.quantity }}<br>
+        <strong>วิธีชำระเงิน:</strong> {{ order.payment_method }}
+    </div>
+
+    <hr>
+
+    <h4 class="text-end">รวมทั้งหมด: {{ order.total_price }} บาท</h4>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('orders') }}" class="btn btn-dark">กลับไปหน้าประวัติ</a>
+    </div>
+</div>
+{% endblock %}

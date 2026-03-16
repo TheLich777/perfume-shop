@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2 class="mb-4">แก้ไขสินค้า</h2>
+    <form method="POST">
+        <input type="text" name="name" value="{{ perfume.name }}" class="form-control mb-3" required>
+        <input type="text" name="brand" value="{{ perfume.brand }}" class="form-control mb-3" required>
+        <input type="number" step="0.01" name="price" value="{{ perfume.price }}" class="form-control mb-3" required>
+        <input type="number" name="stock" value="{{ perfume.stock }}" class="form-control mb-3" required>
+        <input type="text" name="image_url" value="{{ perfume.image_url }}" class="form-control mb-3" placeholder="ลิงก์รูปภาพสินค้า">
+        <input type="text" name="promo_text" value="{{ perfume.promo_text }}" class="form-control mb-3" placeholder="ข้อความโปรโมชั่น">
+        <textarea name="description" class="form-control mb-3" rows="4">{{ perfume.description }}</textarea>
+        <button class="btn btn-dark w-100">อัปเดตสินค้า</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+    <h2 class="mb-4">ชำระเงิน</h2>
+
+    <div class="mb-3">
+        <img src="{{ perfume.image_url if perfume.image_url else 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80' }}" class="checkout-img mb-3">
+        <h4>{{ perfume.name }}</h4>
+        <p class="mb-1">แบรนด์: {{ perfume.brand }}</p>
+        <p class="mb-1">ราคา: {{ perfume.price }} บาท</p>
+        <p class="mb-3 text-success">คงเหลือ: {{ perfume.stock }} ชิ้น</p>
+    </div>
+
+    <form method="POST">
+        <label class="form-label">จำนวน</label>
+        <input type="number" name="quantity" min="1" max="{{ perfume.stock }}" value="1" class="form-control mb-3" required>
+
+        <label class="form-label">วิธีชำระเงิน</label>
+        <select name="payment_method" class="form-control mb-4" required>
+            <option value="เก็บเงินปลายทาง">เก็บเงินปลายทาง</option>
+            <option value="โอนผ่านธนาคาร">โอนผ่านธนาคาร</option>
+        </select>
+
+        <button class="btn btn-dark w-100">ยืนยันการสั่งซื้อ</button>
+    </form>
+</div>
+{% endblock %}

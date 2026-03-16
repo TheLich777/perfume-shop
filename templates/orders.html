@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title mb-4">ประวัติคำสั่งซื้อ</h2>
+
+<div class="table-responsive">
+    <table class="table align-middle table-hover bg-white shadow-sm rounded-4 overflow-hidden">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>สินค้า</th>
+                <th>จำนวน</th>
+                <th>ราคารวม</th>
+                <th>การชำระเงิน</th>
+                <th>ใบเสร็จ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.perfume.name }}</td>
+                <td>{{ order.quantity }}</td>
+                <td>{{ order.total_price }} บาท</td>
+                <td>{{ order.payment_method }}</td>
+                <td>
+                    <a href="{{ url_for('receipt', order_id=order.id) }}" class="btn btn-sm btn-outline-dark">
+                        ดูใบเสร็จ
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
