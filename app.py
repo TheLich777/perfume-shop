@@ -206,7 +206,7 @@ def seed_data():
                 promo_text="ซื้อ 2 ลด 5%", description="กลิ่นทะเล สดชื่น"),
 
         Perfume(name="Versace Eros", brand="Versace", price=3890, stock=7,
-                image_url="https://images.unsplash.com/photo-1588405748880-12d1d2a59b1e?auto=format&fit=crop&w=800&q=80",
+                image_url="https://image-optimizer-th.production.sephora-asia.net/images/product_images/zoom_8011003809219-Versace-Eros-EDT-100ml---1_041f080c530358bdb048bc41536596840833837e_1619267288.png",
                 promo_text="แถมถุง", description="กลิ่นหวานเซ็กซี่"),
 
         Perfume(name="Y EDP", brand="YSL", price=4690, stock=9,
@@ -214,7 +214,7 @@ def seed_data():
                 promo_text="ลด 300 บาท", description="กลิ่นโมเดิร์น"),
 
         Perfume(name="CK One", brand="Calvin Klein", price=2290, stock=15,
-                image_url="https://images.unsplash.com/photo-1595425964072-9d1f9d0b3f4d?auto=format&fit=crop&w=800&q=80",
+                image_url="https://www.central.co.th/_next/image?url=https%3A%2F%2Fassets.central.co.th%2Ffile-assets%2FCDSPIM%2Fweb%2FImage%2FCDS1454%2Fcalvinklein-ckoneeaudetoilette100ml-CDS14546587-1.webp&w=1920&q=75",
                 promo_text="ราคาพิเศษ", description="กลิ่นยูนิเซ็กซ์"),
 
         Perfume(name="Miss Dior", brand="Dior", price=4190, stock=6,
@@ -226,11 +226,11 @@ def seed_data():
                 promo_text="แถมมินิ", description="กลิ่นหรูผู้หญิง"),
 
         Perfume(name="La Vie Est Belle", brand="Lancome", price=4490, stock=8,
-                image_url="https://images.unsplash.com/photo-1615634262417-4f9dfa8b8f79?auto=format&fit=crop&w=800&q=80",
+                image_url="https://www.cartier.com/dw/image/v2/BGTJ_PRD/on/demandware.static/-/Sites-cartier-master/default/dw17629dc8/images/large/efbc6493e63d573a8e2bf4df44672f49.png?sw=2000&sh=2000&sm=fit&sfrm=png",
                 promo_text="ลด 12%", description="หวานอบอุ่น"),
 
         Perfume(name="Gucci Bloom", brand="Gucci", price=4290, stock=7,
-                image_url="https://images.unsplash.com/photo-1616949755455-9f3a7b4a5bc9?auto=format&fit=crop&w=800&q=80",
+                image_url="https://img.kingpowerclick.com/cdn-cgi/image/format=auto/kingpower-com/image/upload/w_640/v1654137405/prod/959007-L2.jpg",
                 promo_text="ลดเพิ่ม", description="กลิ่นดอกไม้"),
 
         Perfume(name="Jo Malone Pear", brand="Jo Malone", price=5290, stock=6,
@@ -242,7 +242,7 @@ def seed_data():
                 promo_text="โปรเปิดร้าน", description="ผลไม้หวาน"),
 
         Perfume(name="Daisy", brand="Marc Jacobs", price=3590, stock=11,
-                image_url="https://images.unsplash.com/photo-1619994403073-2cec11f7d03b?auto=format&fit=crop&w=800&q=80",
+                image_url="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQzIrfGBUa_ipqVTZ7x2eL5AqAYCDEWSB379QB8rPSiXap2rygy9jjdXbTSkHV44jbxhVdxPQ2911A8qDsUDk3LYsFCBLhfxW-t3VZ5Ra8syNewvnFTjhpGiGRE6geJ_lTSjuig9Q&usqp=CAc",
                 promo_text="ส่งฟรี", description="น่ารักสดใส"),
 
         Perfume(name="Montblanc Legend", brand="Montblanc", price=2790, stock=13,
