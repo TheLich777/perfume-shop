@@ -187,14 +187,10 @@ def receipt(order_id):
 
     return render_template("receipt.html", order=order)
 
-with app.app_context():
-    db.create_all() 
-    app.app_context()
-# ================== CREATE TABLE + SEED DATA ==================
-
+# ================== SEED DATA ==================
 def seed_data():
     if Perfume.query.first():
-        return  # ถ้ามีข้อมูลแล้ว ไม่ต้องเพิ่มซ้ำ
+        return  # ถ้ามีแล้ว ไม่ต้องเพิ่มซ้ำ
 
     perfumes = [
         Perfume(name="Dior Sauvage", brand="Dior", price=4590, stock=12,
@@ -262,7 +258,7 @@ def seed_data():
     db.session.commit()
 
 
-# 🔥 เรียกใช้งานตอน start app
+# ================== RUN APP (สำคัญมาก) ==================
 with app.app_context():
     db.create_all()
     seed_data()
