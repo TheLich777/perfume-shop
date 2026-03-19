@@ -188,4 +188,73 @@ def receipt(order_id):
     return render_template("receipt.html", order=order)
 
 with app.app_context():
-    db.create_all()
+    db.create_all() 
+    app.app_context()
+def seed_data():
+    if Perfume.query.first():
+        return  # ถ้ามีข้อมูลแล้ว ไม่ต้องเพิ่มซ้ำ
+
+    perfumes = [
+        Perfume(name="Dior Sauvage", brand="Dior", price=4590, stock=12,
+                image_url="https://images.unsplash.com/photo-1594035910387-fea47794261f",
+                promo_text="ลด 10%", description="กลิ่นสดชื่นหรูหรา"),
+
+        Perfume(name="Bleu de Chanel", brand="Chanel", price=5250, stock=8,
+                image_url="https://images.unsplash.com/photo-1541643600914-78b084683601",
+                promo_text="ส่งฟรี", description="กลิ่นสะอาด ดูแพง"),
+
+        Perfume(name="Acqua di Gio", brand="Armani", price=3990, stock=10,
+                image_url="https://images.unsplash.com/photo-1615634260167-c8cdede054de",
+                promo_text="ซื้อ 2 ลด 5%", description="กลิ่นทะเล สดชื่น"),
+
+        Perfume(name="Versace Eros", brand="Versace", price=3890, stock=7,
+                image_url="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQFpxk3t914WyGOGM4Gr-5UP8m2iSmm3Wb5aGoiejoJeaIHDQpsbe50qNa47VsNXj61Q6VD6FQXURY4GucXc0hsLeAw8yS1c5JVy_HWcAcGc8G78u-QNKEThAw",
+                promo_text="แถมถุง", description="กลิ่นหวานเซ็กซี่"),
+
+        Perfume(name="Y EDP", brand="YSL", price=4690, stock=9,
+                image_url="https://images.unsplash.com/photo-1523293182086-7651a899d37f",
+                promo_text="ลด 300 บาท", description="กลิ่นโมเดิร์น"),
+
+        Perfume(name="CK One", brand="CK", price=2290, stock=15,
+                image_url="https://down-th.img.susercontent.com/file/sg-11134201-8261c-mlyfzd47x0jz95.webp",
+                promo_text="ราคาพิเศษ", description="กลิ่นยูนิเซ็กซ์"),
+
+        Perfume(name="Miss Dior", brand="Dior", price=4190, stock=6,
+                image_url="https://images.unsplash.com/photo-1616949755610-8c9bbc08f138",
+                promo_text="ของแท้", description="กลิ่นดอกไม้"),
+
+        Perfume(name="Coco Mademoiselle", brand="Chanel", price=5590, stock=5,
+                image_url="https://images.unsplash.com/photo-1622618991746-fe6004db3a47",
+                promo_text="แถมมินิ", description="กลิ่นหรูผู้หญิง"),
+
+        Perfume(name="La Vie Est Belle", brand="Lancome", price=4490, stock=8,
+                image_url="https://www.cartier.com/dw/image/v2/BGTJ_PRD/on/demandware.static/-/Sites-cartier-master/default/dw17629dc8/images/large/efbc6493e63d573a8e2bf4df44672f49.png?sw=750&sh=750&sm=fit&sfrm=png",
+                promo_text="ลด 12%", description="หวานอบอุ่น"),
+
+        Perfume(name="Gucci Bloom", brand="Gucci", price=4290, stock=7,
+                image_url="https://i.ebayimg.com/images/g/XDcAAeSwzoRpWH~P/s-l1600.webp",
+                promo_text="ลดเพิ่ม", description="กลิ่นดอกไม้"),
+
+        Perfume(name="Jo Malone Pear", brand="Jo Malone", price=5290, stock=6,
+                image_url="https://th.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-attrape-reves--LP0083_PM2_Front%20view.png?wid=1090&hei=1090",
+                promo_text="ห่อของขวัญ", description="กลิ่นสะอาด"),
+
+        Perfume(name="Burberry Her", brand="Burberry", price=3990, stock=9,
+                image_url="https://www.cartier.com/dw/image/v2/BGTJ_PRD/on/demandware.static/-/Sites-cartier-master/default/dw24df5aef/images/large/7f104e8cb9a45dc78009500c34310bdb.png?sw=750&sh=750&sm=fit&sfrm=png",
+                promo_text="โปรเปิดร้าน", description="ผลไม้หวาน"),
+
+        Perfume(name="Daisy", brand="Marc Jacobs", price=3590, stock=11,
+                image_url="http://i.ebayimg.com/images/g/9-UAAeSwX79piqvF/s-l1600.webp",
+                promo_text="ส่งฟรี", description="น่ารักสดใส"),
+
+        Perfume(name="Montblanc Legend", brand="Montblanc", price=2790, stock=13,
+                image_url="https://f.ptcdn.info/115/044/000/o9tnobdbkHAi386jt6j-o.jpg",
+                promo_text="ลดพิเศษ", description="สุภาพหรู"),
+
+        Perfume(name="Bvlgari Omnia", brand="Bvlgari", price=3790, stock=7,
+                image_url="https://image-optimizer-th.production.sephora-asia.net/images/product_images/zoom_1_Product_783320420610-Bvlgari-Omnia-Amethyste-Eau-De-Toilette-100ml_1aa0774a062258608797cabd9596d95d1471298c_1695790691.png",
+                promo_text="แถมกล่อง", description="หอมสะอาด")
+    ]
+
+    db.session.add_all(perfumes)
+    db.session.commit()
